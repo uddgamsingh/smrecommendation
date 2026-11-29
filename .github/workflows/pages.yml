@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Inject gateway URL (repo variable GATEWAY_URL)
         run: |
           test -n "$GATEWAY_URL" || { echo "Set repo variable GATEWAY_URL"; exit 1; }
