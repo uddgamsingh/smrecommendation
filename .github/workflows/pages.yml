@@ -18,7 +18,7 @@ jobs:
       - name: Secret scan (fail if anything key-like is committed)
         run: |
           if grep -R -n -E "(sk-ant-|ghp_|github_pat_|AKIA[0-9A-Z]{16}|ENGINE_API_KEY|X-Internal-Key)" --exclude-dir=.git --exclude-dir=.github . ; then echo "Secret-like string found"; exit 1; fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
       - id: d
